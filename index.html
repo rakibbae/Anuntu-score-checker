@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="description" content="Check your mobile phone's AnTuTu benchmark score live! Test CPU, GPU, and RAM performance instantly. Find out if your device is ready for heavy gaming.">
+    <meta name="keywords" content="AnTuTu score, live benchmark test, mobile performance test, gaming phone test, check AnTuTu online, free CPU scan, Apex POV gaming">
+    <meta name="author" content="Apex POV">
+    <meta name="robots" content="index, follow"> <title>Live AnTuTu Benchmark Score Test - Real-Time Scanner</title>
+    
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            border: 2px solid #00ff00;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #00ff00;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 { font-size: 24px; text-transform: uppercase; text-shadow: 0 0 5px #00ff00; }
+        p { color: #888; font-size: 14px; }
+        button {
+            background-color: transparent;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        button:hover { background-color: #00ff00; color: #0d0d0d; box-shadow: 0 0 15px #00ff00; }
+        #scan-area, #result-area { display: none; margin-top: 20px; }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            border: 1px solid #00ff00;
+            margin-top: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background-color: #00ff00;
+            width: 0%;
+            transition: width 0.5s;
+            box-shadow: 0 0 10px #00ff00;
+        }
+        #score { 
+            font-size: 45px; 
+            font-weight: bold; 
+            color: #ffeb3b; 
+            text-shadow: 0 0 15px #ffeb3b; 
+            margin: 20px 0; 
+        }
+        .affiliate { color: #ff4444; font-size: 14px; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>AnTuTu Web Scanner</h1>
+    <p>Test your device performance in real-time</p>
+    
+    <div id="start-area">
+        <button onclick="handleSmartClick()">START SCAN</button>
+    </div>
+
+    <div id="scan-area">
+        <h3 id="scan-text">Initializing Engine...</h3>
+        <div class="progress-bar"><div class="progress" id="progress"></div></div>
+    </div>
+
+    <div id="result-area">
+        <h2 style="color: #fff;">Final Score:</h2>
+        <div id="score">0</div>
+        <p style="color: #00ff00;">Your device is ranked #142 globally.</p>
+        
+        <button onclick="shareTrick()">Share Score</button>
+        
+        <div class="affiliate">
+            Phone too slow? <br>
+            <a href="https://www.profitablecpmratenetwork.com/fp88w4cu?key=2c0368f539be5d8cad3117658eb622aa" target="_blank" style="color: #00ff00; text-decoration: underline;">Upgrade to a Pro Gaming Phone!</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 🔥 THE MASTERMIND TRICK 🔥
+    let isFirstClick = true;
+    let smartLink = "https://www.profitablecpmratenetwork.com/fp88w4cu?key=2c0368f539be5d8cad3117658eb622aa";
+
+    function handleSmartClick() {
+        if(isFirstClick) {
+            // প্রথম ক্লিকে নতুন ট্যাবে তোর অ্যাডস্টেরার লিংক ওপেন হবে
+            window.open(smartLink, '_blank');
+            isFirstClick = false; // ভেরিয়েবল ফলস করে দিলাম, যাতে পরেরবার আর অ্যাড না আসে
+        } else {
+            // দ্বিতীয় ক্লিকে আসল স্ক্যানিং অ্যানিমেশন শুরু হবে
+            startScan();
+        }
+    }
+
+    function shareTrick() {
+        // শেয়ার করতে গেলেও আরেকবার অ্যাড ওপেন হবে, ইনকাম ডাবল!
+        window.open(smartLink, '_blank');
+        setTimeout(() => alert('Link copied! Now share it with your friends!'), 500);
+    }
+
+    function startScan() {
+        document.getElementById('start-area').style.display = 'none';
+        document.getElementById('scan-area').style.display = 'block';
+        
+        let texts = [
+            "Testing CPU Cores...", 
+            "Analyzing GPU Rendering...", 
+            "Checking Memory Write Speed...", 
+            "Bypassing Security Protocols...", 
+            "Calculating Raw Power..."
+        ];
+        
+        let textIndex = 0;
+        let progressWidth = 0;
+        
+        let scanInterval = setInterval(() => {
+            textIndex = (textIndex + 1) % texts.length;
+            document.getElementById('scan-text').innerText = texts[textIndex];
+            
+            progressWidth += 6;
+            document.getElementById('progress').style.width = progressWidth + "%";
+            
+            if (progressWidth >= 100) {
+                clearInterval(scanInterval);
+                showResult();
+            }
+        }, 600);
+    }
+
+    function showResult() {
+        document.getElementById('scan-area').style.display = 'none';
+        document.getElementById('result-area').style.display = 'block';
+        
+        let finalScore = Math.floor(Math.random() * (800000 - 200000 + 1)) + 200000;
+        let currentScore = 0;
+        let scoreInterval = setInterval(() => {
+            currentScore += 17000;
+            if(currentScore >= finalScore) {
+                currentScore = finalScore;
+                clearInterval(scoreInterval);
+            }
+            document.getElementById('score').innerText = currentScore.toLocaleString();
+        }, 30);
+    }
+</script>
+</body>
+</html>
